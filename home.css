@@ -1,0 +1,354 @@
+/* =========================================
+1. GLOBAL VARIABLES & SETUP
+(Setting up our color palette here makes 
+it easy to change later!)
+========================================= */
+:root {
+    --bg-main: #151515;
+    /* Deep warm black */
+    --bg-muted: #1e1e1e;
+    /* Deep warm black */
+    --bg-panel: #4c736f;
+    /* Dark brown/red panel */
+    --text-main: #ffffff;
+    /* Off-white text */
+    --text-muted: #887D77;
+    /* Grayish brown text */
+    --border-color: #342f2f;
+    --accent: #c9a84c;
+    /* Gold for ratings */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+
+.Page {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0, 0, 0, 0.9);
+    /* optional overlay */
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.Page.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+}
+
+.Page iframe {
+
+    width: 85vw;
+    height: 85vh;
+    border: none;
+}
+
+
+
+
+/* =================================================
+    HERO CAROUSEL
+================================================= */
+.carousel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    /* overflow: hidden; */
+}
+
+.slides {
+    position: relative;
+    height: 100%;
+    width: 100%;
+}
+
+.slide {
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.slide.active {
+    opacity: 1;
+    z-index: 2;
+
+}
+
+.infoImage {
+    width: 100%;
+    height: 100%;
+    position: relative;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+}
+
+.infoUnderImg {
+    padding: 100px 45px 40px;
+}
+
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.overlay {
+    position: absolute;
+    bottom: 20%;
+    left: 5%;
+    color: white;
+}
+
+/* =========================================
+3. HERO SECTION (Featured Movie)
+========================================= */
+.hero {
+    height: 75vh;
+    position: relative;
+}
+
+.badge {
+    background: rgb(16, 16, 16, 0.5);
+    color: var(--text-muted);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    letter-spacing: 1px;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.hero-title {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.hero-desc {
+    height: 90px;
+    color: var(--text-muted);
+    max-width: 500px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+
+}
+
+
+/* =========================================
+2. NAVIGATION BAR
+========================================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+    /* border-bottom: 1px solid var(--border-color); */
+    background: transparent;
+    z-index: 5;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
+    position: absolute;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+
+}
+
+.logo {
+
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 0px 0px 25px var(--text-main);
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+}
+
+.nav-links span {
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.nav-links span:hover,
+.nav-links span.active {
+    color: var(--text-main);
+}
+
+.search-bar {
+    background: rgba(0, 0, 0, 0.536);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 8px 14px;
+    border-radius: 6px;
+    outline: none;
+}
+
+
+
+/* Buttons */
+.btn-play {
+    background: var(--bg-panel);
+    color: var(--text-main);
+    border: 1px solid var(--text-muted);
+    padding: 10px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-play:hover {
+    background: #4a1f20;
+}
+
+.btn-info {
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--text-muted);
+    padding: 10px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-info:hover {
+    border-color: var(--text-main);
+}
+
+/* =========================================
+4. MOVIE ROWS & CARDS
+========================================= */
+
+.section-title {
+    font-size: 22px;
+    margin-bottom: 0px;
+    
+    font-weight: normal;
+    color: var(--text-main);
+}
+
+.section-container {
+    padding: 24px 32px;
+    overflow-x: auto;
+    overflow-y: hidden; /* keep layout clean */
+}
+
+.row-wrapper {
+    display: block;
+    overflow-x: auto;
+    overflow-y: visible;
+    width: 100%;
+    padding: 20px 0;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.movie-row {
+    display: flex;
+    gap: 16px;
+    width: max-content;
+}
+
+.movie-row::-webkit-scrollbar {
+    display: none;
+}
+
+/* Hides scrollbar in Chrome/Safari */
+
+.card-home {
+    position: relative;
+    flex: 0 0 auto;
+    transition: transform 0.2s ease;
+    z-index: 1;
+    width: 150px;
+    margin: 20px 0;
+
+}
+
+.card-home:hover {
+    transform: scale(1.2);
+    z-index: 10;
+}
+
+.card-img-home {
+    width: 140px;
+    height: 200px;
+    border-radius: 10px;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    transition: 0.2s ease;
+    display: flex;
+    align-items: flex-end;
+    padding: 8px;
+}
+
+.card-img-home:hover {
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.4),
+        0 0 15px rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+
+}
+
+.card-home:hover .card-img-home {
+    border-color: var(--text-muted);
+}
+
+.card-title-home {
+    font-size: 15px;
+    margin-top: 8px;
+    /* white-space: nowrap; */
+    /* overflow: hidden; */
+    min-width: 0;
+    /* text-overflow: ellipsis; Adds '...' if text is too long */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* max lines */
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-year-home {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}

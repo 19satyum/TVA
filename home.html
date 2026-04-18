@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TVA - Premium Streaming</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="infoPage.css">
+    <link rel="stylesheet" href="resultPage.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Video Player Overlay -->
+    <div id="video-overlay"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 10000; justify-content: center; align-items: center;">
+        <button onclick="closeVideo()"
+            style="position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.2); border: none; color: white; font-size: 30px; cursor: pointer; width: 50px; height: 50px; border-radius: 50%; z-index: 2100;">&times;</button>
+        <iframe id="video-frame" src="" style="width: 100%; height: 100%; border: none;" allowfullscreen></iframe>
+    </div>
+
+
+    <!-- THE MOVIE INFO PANEL WITH PLAY BUTTON STARTS HERE -->
+    <div class="Page" id="pageshit">
+        <button onclick="closeSearch()"
+            style="position: absolute; top: 15px; right: 15px; background: rgba(0,0,0,0.5); border: none; color: white; font-size: 35px; cursor: pointer; width: 50px; height: 50px; border-radius: 50%; z-index: 10;">&times;</button>
+
+        <div class="fullscreen-container">
+
+            <div class="movie-header">
+                <div class="movie-info">
+                    <h1 class="movie-title" id="titleName">The Batman</h1>
+
+                    <div class="movie-meta">
+                        <span class="rating" id="rating">★ 7.8/10</span>
+                        <span id="released">March 4, 2022</span>
+                        <span class="badge" id="rated">PG-13</span>
+                        <span id="runtime">2h 56m</span>
+                        <span id="genre">Action, Crime, Drama</span>
+                    </div>
+
+                    <button class="play-btn" id="playbtn" onclick="">
+                        ▶ Play Movie
+                    </button>
+
+                    <p class="summary" id="summary">
+                        When a sadistic serial killer begins murdering key political figures in Gotham, Batman is
+                        forced to investigate the city's hidden corruption and question his family's involvement.
+                    </p>
+                </div>
+
+                <div class="movie-poster">
+                    <img src="" id="posterImg">
+                    <!-- <span>Poster Image</span> -->
+                </div>
+            </div>
+
+            <div class="credits-grid">
+                <div class="credit-item">
+                    <span>Director</span>
+                    <strong id="director">Matt Reeves</strong>
+                </div>
+                <div class="credit-item">
+                    <span>Writers</span>
+                    <strong id="writer">Matt Reeves, Peter Craig</strong>
+                </div>
+                <div class="credit-item">
+                    <span>Stars</span>
+                    <strong id="actors">Robert Pattinson, Zoë Kravitz, Jeffrey Wright</strong>
+                </div>
+                <div class="credit-item">
+                    <span>Language</span>
+                    <strong id="language">English</strong>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- SEARCH RESULT PAGE -->
+    <div class="searchResult" id="resultshit">
+        <button onclick="closeResults()"
+            style="position: absolute; top: 15px; right: 15px; background: rgba(0,0,0,0.5); border: none; color: white; font-size: 35px; cursor: pointer; width: 50px; height: 50px; border-radius: 50%; z-index: 10;">&times;</button>
+        <div class="resultContainer">
+
+            <div class="search-header">
+                <h2 class="search-title">Search Results <span id="num">(12)</span></h2>
+                <div class="search-bar">
+                    <!-- <input id="valShit" type="text" placeholder="Search for movies..." value="Batman"> -->
+                    <form onsubmit="changeSearchInput(event)" autocomplete="off">
+                        <div>
+                            <input type="text" class="search-bar" id="valShit" placeholder="Search for Movies...">
+                        </div>
+                    </form>
+                    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </div>
+                <span id="er"></span>
+                <div class="movie-grid" id="mov-grid">
+                    <div class="movie-card" onclick="alert('Open Movie Details')">
+                        <div class="card-poster">
+                            <div class="poster-placeholder">Poster</div>
+                            <div class="play-overlay">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <h3 class="card-title">The Batman</h3>
+                            <div class="card-meta">
+                                <span>2022</span>
+                                <span class="card-rating">★ 7.8</span>
+                            </div>
+                            <div class="card-tags">
+                                <span class="tag">Action</span>
+                                <span class="tag">Crime</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">TVA</div>
+        <div class="nav-links">
+            <span class="active">Home</span>
+            <span>Movies</span>
+            <span>Series</span>
+            <span>My List</span>
+        </div>
+        <!-- Search input container -->
+        <form autocomplete="off" onsubmit="putsearchresults(event)">
+            <div>
+                <input type="text" class="search-bar" id="searchInput" placeholder="Search...">
+            </div>
+        </form>
+    </nav>
+
+    <div class="hero">
+        <div class="carousel">
+
+            <div class="slides">
+            </div>
+        </div>
+    </div>
+
+    <!-- <section class="section-container">
+        <h2 class="section-title">Top Trending</h2>
+        <div class="movie-row" id="t-container">
+        </div>
+    </section> -->
+    <section class="section-container" style="background: linear-gradient(to bottom, var(--bg-main) 0%, rgba(255,60,60,0.25) 50%, var(--bg-main) 100%);">
+        <h2 class="section-title">High-Stakes Action & Explosive Showdowns</h2>
+        <div class="row-wrapper">
+            <div class="movie-row" id="action-container">
+            </div>
+        </div>
+    </section>
+    <section class="section-container" style="background: linear-gradient(to bottom, var(--bg-main) 0%, rgba(255,105,180,0.25) 50%, var(--bg-main) 100%);">
+        <h2 class="section-title">Emotional Love Stories & Complicated Relationships</h2>
+        <div class="row-wrapper">
+            <div class="movie-row" id="romance-container" >
+            </div>
+        </div>
+    </section>
+    <section class="section-container" style="background: linear-gradient(to bottom, var(--bg-main) 0%, rgba(120,0,60,0.3) 50%, var(--bg-main) 100%);">
+        <h2 class="section-title">Tense Thrillers & Unexpected Twists</h2>
+        <div class="row-wrapper">
+            <div class="movie-row" id="thriller-container">
+            </div>
+        </div>
+    </section>
+    <section class="section-container"style="background: linear-gradient(to bottom, var(--bg-main) 0%, rgba(200,170,80,0.25) 50%, var(--bg-main) 100%);">
+        <h2 class="section-title" >Philosophical</h2>
+        <div class="row-wrapper">
+            <div class="movie-row" id="philosophical-container">
+            </div>
+        </div>
+    </section>
+    <section class="section-container" style="background: linear-gradient(to bottom, var(--bg-main) 0%, rgba(140,100,255,0.3) 50%, var(--bg-main) 100%);">
+        <h2 class="section-title">Magical Worlds & Epic Adventures</h2>
+        <div class="row-wrapper">
+            <div class="movie-row" id="fantasy-container">
+            </div>
+        </div>
+    </section>
+    <section class="section-container" style="background: linear-gradient(to bottom, var(--bg-main) 0%, rgba(0,200,255,0.25) 50%, var(--bg-main) 100%);">
+        <h2 class="section-title">Technology, Space & What Comes Next</h2>
+        <div class="row-wrapper">
+            <div class="movie-row" id="scifi-container">
+            </div>
+        </div>
+    </section>
+    <section class="section-container">
+        <h2 class="section-title">R-Rated</h2>
+        <div class="row-wrapper">
+            <div class="movie-row" id="rRated-container">
+            </div>
+        </div>
+    </section>
+
+    <footer style="background-color: var(--bg-muted);">
+        <h3>Made By TVA (Anant, Satyam, etc), With Hate 💔</h3>
+    </footer>
+
+</body>
+
+</html>

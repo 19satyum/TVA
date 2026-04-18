@@ -1,0 +1,271 @@
+:root {
+    --bg-color: #0a0a0a;
+    --card-bg: #141414;
+    --text-main: #ffffff;
+    --text-muted: #9e9e9e;
+    --star-color: #ffd700;
+    --border-color: #222222;
+    --hover-border: #444444;
+}
+
+/* * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: 2rem 5vw;
+} */
+
+/* --- Header & Search Bar --- */
+.search-header {
+    margin-bottom: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.search-title {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.search-title span {
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.search-bar {
+    position: relative;
+    max-width: 600px;
+    width: 100%;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    padding-right: 3rem;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    color: var(--text-main);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.search-bar input:focus {
+    border-color: var(--hover-border);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+}
+
+/* Search Icon (SVG) */
+.search-icon {
+    /* padding-right: 5px; */
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+/* --- Movie Grid --- */
+.movie-grid {
+    display: grid;
+    /* Auto-fits cards nicely based on screen size */
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 2rem;
+}
+
+/* --- Individual Movie Card --- */
+.movie-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.movie-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--hover-border);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.8);
+}
+
+/* Poster Area */
+.card-poster {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    background-color: #0f0f0f;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease, filter 0.3s ease;
+}
+
+/* Subtle zoom and dim on hover */
+.movie-card:hover .card-poster img {
+    transform: scale(1.05);
+    filter: brightness(0.7);
+}
+
+/* Overlay Play Button (Hidden by default) */
+.play-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    width: 50px;
+    height: 50px;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(4px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.movie-card:hover .play-overlay {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.play-overlay svg {
+    fill: var(--text-main);
+    width: 20px;
+    height: 20px;
+    margin-left: 4px;
+    /* Optically center the play triangle */
+}
+
+/* Card Info Area */
+.card-info {
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 0.8rem;
+}
+
+.card-rating {
+    color: var(--star-color);
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.card-tags {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-top: auto;
+    /* Pushes tags to the bottom */
+}
+
+.tag {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Placeholder text when no image is present */
+.poster-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    z-index: 0;
+}
+
+/* Ensures img stays above placeholder */
+.card-poster img {
+    position: relative;
+    z-index: 1;
+}
+
+.searchResult {
+    position: fixed;
+    inset: 0;
+    /* width: 85vw; */
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0,0,0,0.9); /* optional overlay */
+    z-index: 500;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.searchResult.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+}
+
+
+.resultContainer{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width:90vw;
+    max-height: 80%;
+
+    background: rgba(19, 19, 19, 0.642);
+    padding: 20px;
+
+    overflow-y: auto;
+    /* enables scrolling */
+    border-radius: 8px;
+
+
+}
