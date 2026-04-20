@@ -37,6 +37,7 @@ body {
 
 
 
+
 .Page {
     position: fixed;
     inset: 0;
@@ -113,12 +114,21 @@ body {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    display:flex;
+    align-items:center;
+    
 
 }
 
 .infoUnderImg {
     padding: 100px 45px 40px;
+    /* z-index: 1;
+     */
 }
+/* .btons{
+    display: flex;
+    align-items: flex-end;
+} */
 
 
 .slide img {
@@ -368,4 +378,9 @@ body {
     font-size: 11px;
     color: var(--text-muted);
     margin-top: 2px;
+}
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
 }

@@ -2865,6 +2865,7 @@ const rRated = [
     }
 ]
 
+
 // ONLY 331 LINES OF CODE ;)
 // A Function to create the HTML for a single movie HERO CARD (FOR CAROUSEL)
 function createHeroCardHTML(movie) {
@@ -2881,12 +2882,12 @@ function createHeroCardHTML(movie) {
                         <h1 class="hero-title">${movie.title}</h1>
                         <p class="hero-desc">${movie.plot}</p>
             
-                        <div style="display: flex; gap: 12px;">
+                        
+                        <div class="btons" style="display: flex; gap: 12px; padding-top: 20px">
                             <button class="btn-play" onclick="handleCardClick('${movie.ID}')">▶ Play Now</button>
                             <button class="btn-info">+ My List</button>
                         </div>
-                
-                            
+                        
                     </div>
                 </div>
                 
@@ -3029,15 +3030,17 @@ rRated.forEach(element => {
 
 
 
-// when the form is submitted loop through all the search results and put it in the grid
 const el = document.querySelector(".row-wrapper");
 
 console.log("scrollWidth:", el.scrollWidth);
 console.log("clientWidth:", el.clientWidth);
+
+// when the form is submitted loop through all the search results and put it in the grid
 async function putsearchresults(e) {
     e.preventDefault(); // stops page reload
     destroyResults();
     const qoery = document.getElementById("searchInput").value.trim();
+    document.getElementById("searchInput").blur();
     const data = await reqOMDBname(qoery);
     document.getElementById('valShit').value = qoery;
 
@@ -3057,12 +3060,13 @@ async function putsearchresults(e) {
         document.getElementById("mov-grid").innerHTML += createResultCard(element);
         console.log(element);
     });
-    document.getElementById("num").innerText = `(${Object.Search(data).lenght});`;
+    // document.getElementById("num").innerText = `(${Object.Search(data).lenght});`;
 
 }
 
 // SYNC BOTH THE SEARCH BARS
 function changeSearchInput(e) {
+    document.getElementById('valShit').blur();
     document.getElementById('searchInput').value = document.getElementById('valShit').value;
     putsearchresults(e);
 }
