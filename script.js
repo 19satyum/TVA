@@ -1,14 +1,15 @@
-// 1. Our Movie Data (Instead of copying & pasting HTML 20 times, we use a list)
+// 1. Our Movie Data (MANUAL WORK BY ANANT)
 const recummended = [
     { title: "Interstellar", ID: "tt0816692", rating: "8.7", plot: "When Earth becomes uninhabitable in the future, a farmer and ex-NASA pilot, Joseph Cooper, is tasked to pilot a spacecraft, along with a team of researchers, to find a new planet for humans.", release: "2014", genre: "Sci-Fi / Space / Adventure", duration: "2h 49m", poster: "https://wallpapercat.com/w/full/5/a/0/306069-3840x2160-desktop-4k-interstellar-wallpaper.jpg" },
     { title: "Chainsaw Man - The Movie: Reze Arc", ID: "tt30472557", rating: "8.3", plot: "A direct sequel to the first season of the series 'Chainsaw Man', featuring Denji, a young man who co-exists with a chainsaw demon. Denji encounters a new romantic interest, but will his involvement place them both in danger?", release: "2025", genre: "Anime, Action, Shonen", duration: "1hr 40min", poster: "https://images6.alphacoders.com/140/1403573.png" },
     { title: "Fight Club", ID: "tt0137523", rating: "8.8", plot: "An insomniac office worker and a devil-may-care soap maker form an underground fight club that evolves into much more.", release: "1999", genre: "Dark Comedy / Psychological Thriller", duration: "2h 19m", poster: "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/6b578b71-ad2b-4956-be0b-fcd1363594b6/dgdpzuj-375a89a9-d912-4cc4-8fef-2674797fcc98.png/v1/fill/w_1192,h_670/fight_club_wallpaper_by_jackxtyler_dgdpzuj-pre.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NzIwIiwicGF0aCI6Ii9mLzZiNTc4YjcxLWFkMmItNDk1Ni1iZTBiLWZjZDEzNjM1OTRiNi9kZ2RwenVqLTM3NWE4OWE5LWQ5MTItNGNjNC04ZmVmLTI2NzQ3OTdmY2M5OC5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.D73UDq52WGQqNAE1SoiHiJuIh8uPK0p5KsRQYLJZzjQ" },
     { title: "Se7en", ID: "tt0114369", rating: "8.6", plot: "Two detectives, a rookie and a veteran, hunt a serial killer who uses the seven deadly sins as his motives.", release: "1995", genre: "Crime, Drama, Mystery", duration: "127 min", poster: "https://images2.alphacoders.com/635/635801.jpg" },
     { title: "La La Land", ID: "tt3783958", rating: "8.0", plot: "When Sebastian, a pianist, and Mia, an actress, follow their passion and achieve success in their respective fields, they find themselves torn between their love for each other and their careers.", release: "2016", genre: "Comedy, Drama, Music", duration: "128 min", poster: "https://images2.alphacoders.com/789/thumb-1920-789853.jpg" },
+    { title: "Dhurandhar", ID: "tt33014583", rating: "8.3", plot: "A mysterious traveler slips into the heart of Karachi's underbelly and rises through its ranks with lethal precision, only to tear the notorious ISI-Underworld nexus apart from within.", release: "2025", genre: "Action, Political, Spy", duration: "3h 34m", poster: "https://wallpaperaccess.com/full/23892092.jpg" },
     { title: "Parasite", ID: "tt6751668", rating: "8.5", plot: "Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.", release: "2019", genre: "Drama, Thriller", duration: "132 min", poster: "https://images.wallpapersden.com/image/download/cho-yeo-jeong-in-parasite-movie_a25la2aUmZqaraWkpJRmbmdlrWZlbWU.jpg" },
+    { title: "Ramayana: The Legend of Prince Rama", ID: "tt0259534", rating: "9.1", plot: "An anime adaptation of the Hindu epic the Ramayana, where Lord Ram combats the wicked king Ravana.", release: "1993", genre: "Action, Epic, Adventure", duration: "2h 15m", poster: "https://preview.redd.it/stills-from-the-4k-remaster-of-the-ramayana-the-legend-of-v0-tcfw93j8pl681.png?width=1080&crop=smart&auto=webp&s=9ff846e9b9ae66438ae97d9bfec52393fff67724" },
     { title: "500 Days of Summer", ID: "tt1022603", rating: "7.6", plot: "After being dumped by the girl he believes to be his soulmate, hopeless romantic Tom Hansen reflects on their relationship to try and figure out where things went wrong and how he can win her back.", release: "2009", genre: "Drama, Romance, Comedy", duration: "1hr 35min", poster: "https://wallpapers.com/images/hd/500-days-of-summer-music-taste-dzyeuzc3mebc55zn.jpg" },
 ];
-
 const action = [
     {
         "Title": "Terminator Genisys",
@@ -761,7 +762,7 @@ const romance = [
         "Website": "N/A",
         "Response": "True"
     },
-    {"Title":"Fifty Shades of Grey","Year":"2015","Rated":"R","Released":"13 Feb 2015","Runtime":"125 min","Genre":"Drama, Romance, Thriller","Director":"Sam Taylor-Johnson","Writer":"Kelly Marcel, E.L. James","Actors":"Dakota Johnson, Jamie Dornan, Jennifer Ehle","Plot":"Literature student Anastasia Steele's life changes forever when she meets handsome, yet tormented, billionaire Christian Grey.","Language":"English","Country":"United States","Awards":"Nominated for 1 Oscar. 9 wins & 30 nominations total","Poster":"https://m.media-amazon.com/images/M/MV5BMjE1MTM4NDAzOF5BMl5BanBnXkFtZTgwNTMwNjI0MzE@._V1_SX300.jpg","Ratings":[{"Source":"Internet Movie Database","Value":"4.2/10"},{"Source":"Rotten Tomatoes","Value":"25%"},{"Source":"Metacritic","Value":"46/100"}],"Metascore":"46","imdbRating":"4.2","imdbVotes":"354,203","imdbID":"tt2322441","Type":"movie","DVD":"N/A","BoxOffice":"$166,167,230","Production":"N/A","Website":"N/A","Response":"True"},
+    { "Title": "Fifty Shades of Grey", "Year": "2015", "Rated": "R", "Released": "13 Feb 2015", "Runtime": "125 min", "Genre": "Drama, Romance, Thriller", "Director": "Sam Taylor-Johnson", "Writer": "Kelly Marcel, E.L. James", "Actors": "Dakota Johnson, Jamie Dornan, Jennifer Ehle", "Plot": "Literature student Anastasia Steele's life changes forever when she meets handsome, yet tormented, billionaire Christian Grey.", "Language": "English", "Country": "United States", "Awards": "Nominated for 1 Oscar. 9 wins & 30 nominations total", "Poster": "https://m.media-amazon.com/images/M/MV5BMjE1MTM4NDAzOF5BMl5BanBnXkFtZTgwNTMwNjI0MzE@._V1_SX300.jpg", "Ratings": [{ "Source": "Internet Movie Database", "Value": "4.2/10" }, { "Source": "Rotten Tomatoes", "Value": "25%" }, { "Source": "Metacritic", "Value": "46/100" }], "Metascore": "46", "imdbRating": "4.2", "imdbVotes": "354,203", "imdbID": "tt2322441", "Type": "movie", "DVD": "N/A", "BoxOffice": "$166,167,230", "Production": "N/A", "Website": "N/A", "Response": "True" },
     {
         "Title": "The Girl Next Door",
         "Year": "2004",
@@ -1957,65 +1958,6 @@ const fantasy = [
         "Response": "True"
     },
     {
-        "Title": "Avatar 2: The Way of Water. Poetic Version",
-        "Year": "2022",
-        "Rated": "N/A",
-        "Released": "10 Nov 2022",
-        "Runtime": "N/A",
-        "Genre": "Short, Action, Adventure",
-        "Director": "Nikolai Kurbatov",
-        "Writer": "Nikolai Kurbatov",
-        "Actors": "N/A",
-        "Plot": "N/A",
-        "Language": "Russian",
-        "Country": "Russia",
-        "Awards": "N/A",
-        "Poster": "N/A",
-        "Ratings": [],
-        "Metascore": "N/A",
-        "imdbRating": "N/A",
-        "imdbVotes": "N/A",
-        "imdbID": "tt27788293",
-        "Type": "movie",
-        "DVD": "N/A",
-        "BoxOffice": "N/A",
-        "Production": "N/A",
-        "Website": "N/A",
-        "Response": "True"
-    },
-    {
-        "Title": "Terminator",
-        "Year": "1991",
-        "Rated": "N/A",
-        "Released": "N/A",
-        "Runtime": "39 min",
-        "Genre": "Short, Action, Sci-Fi",
-        "Director": "Ben Hernandez",
-        "Writer": "James Cameron, Ben Hernandez",
-        "Actors": "Loris Basso, James Callahan, Debbie Medows",
-        "Plot": "A cyborg comes from the future, to kill a girl named Sarah Lee.",
-        "Language": "English",
-        "Country": "United States",
-        "Awards": "N/A",
-        "Poster": "N/A",
-        "Ratings": [
-            {
-                "Source": "Internet Movie Database",
-                "Value": "6.1/10"
-            }
-        ],
-        "Metascore": "N/A",
-        "imdbRating": "6.1",
-        "imdbVotes": "42",
-        "imdbID": "tt5817168",
-        "Type": "movie",
-        "DVD": "N/A",
-        "BoxOffice": "N/A",
-        "Production": "N/A",
-        "Website": "N/A",
-        "Response": "True"
-    },
-    {
         "Title": "Terminator 2: Judgment Day",
         "Year": "1991",
         "Rated": "R",
@@ -2728,7 +2670,7 @@ const rRated = [
         "Website": "N/A",
         "Response": "True"
     },
-    {"Title":"Fifty Shades of Grey","Year":"2015","Rated":"R","Released":"13 Feb 2015","Runtime":"125 min","Genre":"Drama, Romance, Thriller","Director":"Sam Taylor-Johnson","Writer":"Kelly Marcel, E.L. James","Actors":"Dakota Johnson, Jamie Dornan, Jennifer Ehle","Plot":"Literature student Anastasia Steele's life changes forever when she meets handsome, yet tormented, billionaire Christian Grey.","Language":"English","Country":"United States","Awards":"Nominated for 1 Oscar. 9 wins & 30 nominations total","Poster":"https://m.media-amazon.com/images/M/MV5BMjE1MTM4NDAzOF5BMl5BanBnXkFtZTgwNTMwNjI0MzE@._V1_SX300.jpg","Ratings":[{"Source":"Internet Movie Database","Value":"4.2/10"},{"Source":"Rotten Tomatoes","Value":"25%"},{"Source":"Metacritic","Value":"46/100"}],"Metascore":"46","imdbRating":"4.2","imdbVotes":"354,203","imdbID":"tt2322441","Type":"movie","DVD":"N/A","BoxOffice":"$166,167,230","Production":"N/A","Website":"N/A","Response":"True"},
+    { "Title": "Fifty Shades of Grey", "Year": "2015", "Rated": "R", "Released": "13 Feb 2015", "Runtime": "125 min", "Genre": "Drama, Romance, Thriller", "Director": "Sam Taylor-Johnson", "Writer": "Kelly Marcel, E.L. James", "Actors": "Dakota Johnson, Jamie Dornan, Jennifer Ehle", "Plot": "Literature student Anastasia Steele's life changes forever when she meets handsome, yet tormented, billionaire Christian Grey.", "Language": "English", "Country": "United States", "Awards": "Nominated for 1 Oscar. 9 wins & 30 nominations total", "Poster": "https://m.media-amazon.com/images/M/MV5BMjE1MTM4NDAzOF5BMl5BanBnXkFtZTgwNTMwNjI0MzE@._V1_SX300.jpg", "Ratings": [{ "Source": "Internet Movie Database", "Value": "4.2/10" }, { "Source": "Rotten Tomatoes", "Value": "25%" }, { "Source": "Metacritic", "Value": "46/100" }], "Metascore": "46", "imdbRating": "4.2", "imdbVotes": "354,203", "imdbID": "tt2322441", "Type": "movie", "DVD": "N/A", "BoxOffice": "$166,167,230", "Production": "N/A", "Website": "N/A", "Response": "True" },
     {
         "Title": "Call Me by Your Name",
         "Year": "2017",
@@ -2923,12 +2865,8 @@ const rRated = [
     }
 ]
 
-
-// 1. Our Movie Data (Instead of copying & pasting HTML 20 times, we use a list)
-
-
-
-// 2. A Function to create the HTML for a single movie card
+// ONLY 331 LINES OF CODE ;)
+// A Function to create the HTML for a single movie HERO CARD (FOR CAROUSEL)
 function createHeroCardHTML(movie) {
     return `
             <div class="infoImage" style = "background-image:linear-gradient(to top, var(--bg-main) 5%, rgba(0,0,0,0)) ,linear-gradient(to right, rgba(0,0,0,0.5) 25%, rgba(0,0,0,0) 100%),url('${movie.poster}');">
@@ -2958,10 +2896,11 @@ function createHeroCardHTML(movie) {
 
 
 
-// 2. A Function to create the HTML for a single movie card
+// 2. A Function to create the HTML for a single movie card FOR HOME PAGE
 function createCardHTML(movie) {
     return `
             <div class="card-home" onclick="handleCardClick('${movie.imdbID}')">
+                <div class = "curve">
                 <div class="card-img-home" style = "background-image: url('${movie.Poster}'); background-size:cover;
         background-position:center;
         background-repeat:no-repeat;">
@@ -2969,12 +2908,14 @@ function createCardHTML(movie) {
                         ${movie.Genre}
                     </span>-->
                 </div>
+                </div>
                 <div class="card-title-home">${movie.Title}</div>
                 <div class="card-year-home">${movie.Year}</div>
-            </div>
+                </div>
         `;
 }
 
+// CREATE CARDS FOR RESULT PAGE
 function createResultCard(movie) {
     return `
         <div class="movie-card" onclick="handleCardClick('${movie.imdbID}')">
@@ -2997,7 +2938,7 @@ function createResultCard(movie) {
     `;
 }
 
-// 3. Grab the containers from our HTML
+// Grab the containers from our HTML AND PUT THE SLIDES ONTO THE CAROUSEL SECTION
 const trendingContainer = document.getElementById('trending-container');
 const newContainer = document.getElementById('new-container');
 const recommendedContainer = document.querySelector('.slides');
@@ -3014,6 +2955,7 @@ recummended.forEach((element, index) => {
 
 });
 
+// DECIDE THE NUMBERING OF SLIDE TO SHOW
 const slides = document.querySelectorAll(".slide");
 let current = 0;
 function showSlide(index) {
@@ -3023,28 +2965,19 @@ function showSlide(index) {
 
     slides[current].classList.add("active");
 }
+
+// CHANGE CAROUSEL IMAGE
 setInterval(() => {
     showSlide(current + 1);
 }, 6000);
 
-function searchNopen(movInfo) {
 
-    const s = reqOMDBid(movInfo);
-    closeResults();
-    openMoviePageDetails(s);
-}
-
+// OPEN MOVIE DETAILS PAGE AND FILL INFO IN ELEMENTS
 function openMoviePageDetails(parsed) {
-    // const page = document.getElementsByClassName('Page')[0];
-    const page = document.querySelector('.Page');
-    // const iframe = document.getElementById("watchPageShit");
 
+    const page = document.querySelector('.Page');
 
     page.classList.add("active");
-
-    // function updateIframe() {
-    //     const doc = iframe.contentDocument;
-    //     if (!doc) return;
 
     document.getElementById("titleName").innerText = parsed.title;
     document.getElementById("summary").innerText = parsed.plot;
@@ -3059,30 +2992,10 @@ function openMoviePageDetails(parsed) {
     document.getElementById("rated").innerText = parsed.rated;
     document.getElementById("genre").innerText = parsed.genre;
     document.getElementById("playbtn").onclick = () => openVideo(parsed.id);
-
-
-    // }
-
-    // // remove old handler to avoid stacking issues
-    // iframe.onload = () => {
-    //     requestAnimationFrame(updateIframe);
-    // };
-
-    // // if already loaded, run immediately
-    // if (iframe.contentDocument?.readyState === "complete") {
-    //     requestAnimationFrame(updateIframe);
-    // }
 }
 
 
-
-// 4. Loop through our lists and insert the HTML into the page
-
-
-// const tContainer = document.getElementById('t-container');
-// recommended.forEach(movie => {
-//     tContainer.innerHTML += createCardHTML(movie);
-// });
+// LOOP THROUGH THE MANUALLY WRITTEN DATA BY ANANT AND PUT A CARD DEDICATED TO THAT MOVIE IN THAT GENRE
 
 const actionContainer = document.getElementById('action-container');
 action.forEach(element => {
@@ -3115,11 +3028,8 @@ rRated.forEach(element => {
 
 
 
-// newMovies.forEach(movie => {
-//     newContainer.innerHTML += createCardHTML(movie);
-// });
 
-// when the form is submitted loop through all the search results and put it in the fuckass grid
+// when the form is submitted loop through all the search results and put it in the grid
 const el = document.querySelector(".row-wrapper");
 
 console.log("scrollWidth:", el.scrollWidth);
@@ -3151,6 +3061,7 @@ async function putsearchresults(e) {
 
 }
 
+// SYNC BOTH THE SEARCH BARS
 function changeSearchInput(e) {
     document.getElementById('searchInput').value = document.getElementById('valShit').value;
     putsearchresults(e);
@@ -3168,11 +3079,13 @@ function openSearch(parsed) {
     document.getElementById('search-overlay').style.display = 'flex';
 }
 
+// CLOSE THE MOVIE INFO PAGE (HERE USED AS SEARCH BECAUSE IM STUPID)
 function closeSearch() {
     // document.getElementById('search-overlay').style.display = 'none';
     document.getElementsByClassName('Page')[0].classList.remove("active");
-
 }
+
+// CLOSE THE ACTUAL SEARCH RESULT PAGE AND CALL THE DESTROY FUNCTION
 function closeResults() {
     // document.getElementById('search-overlay').style.display = 'none';
     document.getElementsByClassName('searchResult')[0].classList.remove("active");
@@ -3181,23 +3094,21 @@ function closeResults() {
 
 }
 
+// DESTROY ALL THE CARDS IN SEARCH RESULTS PAGE SO WHEN NEW SEARCH IS DONE, OLD SEARCH ISNT VISIBLE
 function destroyResults() {
-    // const iframe = document.getElementById("resultPageShit");
 
+    // ONLY CLEAR IF THERE IS A SEARCH RESULT TO BEGIN WITH
     const tryClear = () => {
-        // const doc = iframe.contentDocument;
         const grid = document.getElementById("mov-grid");
 
         if (grid) grid.innerHTML = "";
     };
 
-    // try immediately
     tryClear();
-
-    // fallback if iframe still loading
-    // iframe.addEventListener("load", tryClear, { once: true });
 }
 
+
+// API CALL FOR IMDB INFO USING NAME
 async function reqOMDBname(movieName) {
     const url = `http://www.omdbapi.com/?apikey=728bf48b&s=${movieName}&plot=full&type=movie`;
     const response = await fetch(url)
@@ -3211,6 +3122,7 @@ async function reqOMDBname(movieName) {
 
 }
 
+// API CALL FOR IMDB INFO USING IMDB ID
 async function reqOMDBid(movieID) {
     const url = `http://www.omdbapi.com/?apikey=728bf48b&i=${movieID}&plot=full`;
     // const url = 'http://www.omdbapi.com/?apikey=728bf48b&i=tt0364569';
@@ -3221,6 +3133,7 @@ async function reqOMDBid(movieID) {
 
 }
 
+// BECAUSE YOU CANT DIRECTLY ACCESS THE DATA YOU GET FROM API REQUEST USING FETCH
 function parseMovie(data) {
     return {
         title: data.Title,
@@ -3247,6 +3160,7 @@ function parseMovie(data) {
     };
 }
 
+// WHEN CARD IS CLICKED, OPEN MOVIE PAGE
 async function handleCardClick(id) {
     const rawData = await reqOMDBid(id);   // wait for API
     const parsedData = parseMovie(rawData); // process it
@@ -3255,6 +3169,7 @@ async function handleCardClick(id) {
 
 }
 
+// TURN ON THE VIDEO FRAME AND CHANGE ITS SOURCE LINK 
 function openVideo(movieid) {
 
     const videoFrame = document.getElementById('video-frame');
@@ -3264,6 +3179,7 @@ function openVideo(movieid) {
     document.getElementById('video-overlay').style.display = 'flex';
 }
 
+// CLOSE THE VIDEO FRAME AND CLEAR ITS SOURCE LINK
 function closeVideo() {
     const videoFrame = document.getElementById('video-frame');
     videoFrame.src = "";
@@ -3271,6 +3187,7 @@ function closeVideo() {
     document.getElementById('search-overlay').style.display = 'none';
 }
 
+// HANDLE SEARCH 
 async function handleSearch(e) {
     e.preventDefault(); // stops page reload
 

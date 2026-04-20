@@ -10,7 +10,7 @@ it easy to change later!)
     /* Deep warm black */
     --bg-panel: #4c736f;
     /* Dark brown/red panel */
-    --text-main: #ffffff;
+    --text-main: #e8e8e8;
     /* Off-white text */
     --text-muted: #887D77;
     /* Grayish brown text */
@@ -164,7 +164,7 @@ body {
     color: var(--text-muted);
     max-width: 500px;
     line-height: 1.6;
-    margin-bottom: 20px;
+    margin-bottom: 35px;
 
 }
 
@@ -227,7 +227,7 @@ body {
 
 /* Buttons */
 .btn-play {
-    background: var(--bg-panel);
+    background: transparent;
     color: var(--text-main);
     border: 1px solid var(--text-muted);
     padding: 10px 24px;
@@ -258,15 +258,15 @@ body {
 ========================================= */
 
 .section-title {
-    font-size: 22px;
+    font-size: 20px;
     margin-bottom: 0px;
     
-    font-weight: normal;
+    
     color: var(--text-main);
 }
 
 .section-container {
-    padding: 24px 32px;
+    padding: 10px 32px;
     overflow-x: auto;
     overflow-y: hidden; /* keep layout clean */
 }
@@ -276,7 +276,7 @@ body {
     overflow-x: auto;
     overflow-y: visible;
     width: 100%;
-    padding: 20px 0;
+    padding: 0px 0;
     scroll-behavior: smooth;
     scrollbar-width: none;
 }
@@ -301,35 +301,52 @@ body {
     width: 150px;
     margin: 20px 0;
 
+    overflow: hidden; /* important */
+
 }
 
 .card-home:hover {
-    transform: scale(1.2);
+    /* background-color: rgba(0, 0, 0, 0.4); */
+
+    /* transform: scale(1.2); */
     z-index: 10;
+    box-shadow: rgba(204, 226, 79, 0.441) ;
+    cursor: pointer;
+    color: rgb(255, 255, 255);
+
+
+}
+
+.curve{
+    border-radius: 12px;
+  overflow: hidden;
 }
 
 .card-img-home {
-    width: 140px;
+    /* width: 140px; */
     height: 200px;
-    border-radius: 10px;
     background-color: var(--bg-panel);
     border: 1px solid var(--border-color);
     transition: 0.2s ease;
     display: flex;
-    align-items: flex-end;
-    padding: 8px;
+    /* align-items: flex-end; */
+    padding: 0px;
+    object-fit: cover;
+    align-items: center;
+    justify-content: center; /* centers image */
 }
 
 .card-img-home:hover {
+    transform: scale(1.05);
+    z-index: 10;
     box-shadow:
-        0 10px 25px rgba(0, 0, 0, 0.4),
-        0 0 15px rgba(255, 255, 255, 0.08);
-    cursor: pointer;
+        0 10px 25px rgba(190, 190, 190, 0.4),
+        0 0 15px rgba(171, 38, 38, 0.397);
 
 }
 
 .card-home:hover .card-img-home {
-    border-color: var(--text-muted);
+    /* border-color: var(--text-muted); */
 }
 
 .card-title-home {
