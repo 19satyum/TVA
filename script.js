@@ -3114,7 +3114,7 @@ function destroyResults() {
 
 // API CALL FOR IMDB INFO USING NAME
 async function reqOMDBname(movieName) {
-    const url = `http://www.omdbapi.com/?apikey=728bf48b&s=${movieName}&plot=full&type=movie`;
+    const url = `https://www.omdbapi.com/?apikey=728bf48b&s=${movieName}&plot=full&type=movie`;
     const response = await fetch(url)
     const data = await response.json();
     console.log(data);
@@ -3128,7 +3128,7 @@ async function reqOMDBname(movieName) {
 
 // API CALL FOR IMDB INFO USING IMDB ID
 async function reqOMDBid(movieID) {
-    const url = `http://www.omdbapi.com/?apikey=728bf48b&i=${movieID}&plot=full`;
+    const url = `https://www.omdbapi.com/?apikey=728bf48b&i=${movieID}&plot=full`;
     // const url = 'http://www.omdbapi.com/?apikey=728bf48b&i=tt0364569';
     const response = await fetch(url)
     const data = await response.json();
