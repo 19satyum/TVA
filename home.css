@@ -69,7 +69,16 @@ body {
 }
 
 
-
+footer {
+  height: 100px;
+  padding-top: 40px;
+  padding-left: 30px;
+  background: var(--bg-muted);
+}
+footer a:visited{
+    color: var(--text-muted);
+    text-decoration: none;
+}
 
 /* =================================================
     HERO CAROUSEL
@@ -355,9 +364,6 @@ body {
 
 }
 
-.card-home:hover .card-img-home {
-    /* border-color: var(--text-muted); */
-}
 
 .card-title-home {
     font-size: 15px;
