@@ -1,3 +1,5 @@
+
+
 // 1. Our Movie Data (MANUAL WORK BY ANANT)
 const recummended = [
     { title: "Interstellar", ID: "tt0816692", rating: "8.7", plot: "When Earth becomes uninhabitable in the future, a farmer and ex-NASA pilot, Joseph Cooper, is tasked to pilot a spacecraft, along with a team of researchers, to find a new planet for humans.", release: "2014", genre: "Sci-Fi / Space / Adventure", duration: "2h 49m", poster: "https://wallpapercat.com/w/full/5/a/0/306069-3840x2160-desktop-4k-interstellar-wallpaper.jpg" },
@@ -3111,10 +3113,32 @@ function destroyResults() {
     tryClear();
 }
 
+// CHANGE API KEYS 
+const apiKeys = ["aa2e784", "386b0507", "b0c77be7","6633f89d","5c702a80","992a78be","336088830","dc9a5680","4134d214", "728bf48b"];
+
+let workingKey = null;
+
+async function getValidKey() {
+    for (let key of apiKeys) {
+        const res = await fetch(`https://www.omdbapi.com/?t=test&apikey=${key}`);
+        const data = await res.json();
+
+        // OMDb sends error when limit is reached
+        if (!data.Error || !data.Error.includes("limit")) {
+            workingKey = key;
+            return key;
+        }
+    }
+
+    throw new Error("No valid API key available");
+}
 
 // API CALL FOR IMDB INFO USING NAME
 async function reqOMDBname(movieName) {
-    const url = `https://www.omdbapi.com/?apikey=728bf48b&s=${movieName}&plot=full&type=movie`;
+    if (!workingKey) {
+        await getValidKey();
+    }
+    const url = `https://www.omdbapi.com/?apikey=${workingKey}&s=${movieName}&plot=full&type=movie`;
     const response = await fetch(url)
     const data = await response.json();
     console.log(data);
@@ -3128,7 +3152,10 @@ async function reqOMDBname(movieName) {
 
 // API CALL FOR IMDB INFO USING IMDB ID
 async function reqOMDBid(movieID) {
-    const url = `https://www.omdbapi.com/?apikey=728bf48b&i=${movieID}&plot=full`;
+    if (!workingKey) {
+        await getValidKey();
+    }
+    const url = `https://www.omdbapi.com/?apikey=${workingKey}&i=${movieID}&plot=full`;
     // const url = 'http://www.omdbapi.com/?apikey=728bf48b&i=tt0364569';
     const response = await fetch(url)
     const data = await response.json();
