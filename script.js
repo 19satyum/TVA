@@ -2609,38 +2609,6 @@ const rRated = [
         "Response": "True"
     },
     {
-        "Title": "Ragini MMS",
-        "Year": "2011",
-        "Rated": "Not Rated",
-        "Released": "13 May 2011",
-        "Runtime": "93 min",
-        "Genre": "Drama, Horror, Mystery",
-        "Director": "Pavan Kirpalani",
-        "Writer": "Vaspar Dandiwala, Pavan Kirpalani, Virag Mishra",
-        "Actors": "Kainaz Motivala, Rajkummar Rao, Rajat Kaul",
-        "Plot": "Out to relax and have fun at a farmhouse, a couple experience horror at the hands of an unknown entity.",
-        "Language": "Hindi, Marathi, English",
-        "Country": "India",
-        "Awards": "5 nominations",
-        "Poster": "https://m.media-amazon.com/images/M/MV5BYmUyY2QxNjYtMjg3ZC00M2Q1LTlhZDItMWYyNjhmOTBhMzljXkEyXkFqcGc@._V1_SX300.jpg",
-        "Ratings": [
-            {
-                "Source": "Internet Movie Database",
-                "Value": "5.1/10"
-            }
-        ],
-        "Metascore": "N/A",
-        "imdbRating": "5.1",
-        "imdbVotes": "2,893",
-        "imdbID": "tt1890513",
-        "Type": "movie",
-        "DVD": "N/A",
-        "BoxOffice": "N/A",
-        "Production": "N/A",
-        "Website": "N/A",
-        "Response": "True"
-    },
-    {
         "Title": "Murder 2",
         "Year": "2011",
         "Rated": "Not Rated",
